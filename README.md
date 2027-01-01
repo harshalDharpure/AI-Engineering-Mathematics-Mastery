@@ -1,92 +1,80 @@
 # AI Engineering Mathematics Mastery
 
-A handbook and worked-problem workbook for the mathematics behind machine learning and LLMs. Trace a formula from its assumptions to a calculation, verify it in NumPy, and use it to reason about attention, quantization, or inference memory.
+> **Keep 99.99% of the variance. Can you still lose the entire signal?**
 
-[![Worked problems](https://img.shields.io/badge/worked_problems-240-166B60)](#numerical-problem-index)
-[![Formula entries](https://img.shields.io/badge/formula_entries-201-245BA4)](AI_Engineering_Mathematics_Master_Handbook.md#4-separate-formula-only-bank--201-must-remember-entries)
-[![NumPy labs](https://img.shields.io/badge/NumPy_labs-8-4051A5)](#numpy-labs)
-[![Content license](https://img.shields.io/badge/content-CC_BY_4.0-6D28D9)](LICENSE)
-[![Code license](https://img.shields.io/badge/code-MIT-15803D)](LICENSE-CODE)
+Start with a problem from the workbook. Try it before opening the solution.
 
-[Start here](#start-here) · [Problem index](#numerical-problem-index) · [Study plans](#study-plans) · [NumPy labs](#numpy-labs) · [Contribute](CONTRIBUTING.md)
+![PCA exercise. Two equally common classes occupy the upper and lower halves of a feature plot and overlap along the horizontal coordinate. The horizontal feature has variance 400. The vertical feature has variance 0.04. The axes use different scales.](docs/assets/pca-workbook-problem.png)
 
-![Animated worked example. Scaled attention scores of 0.70711 and 0 become softmax weights of 0.66976 and 0.33024. Applying the weights to values 2 and 4 gives 2.66048.](docs/assets/attention-worked-example.gif)
+## Try it on paper
 
-## Start here
+Two independent features, $x_1$ and $x_2$, have variances **400** and **0.04**. The classes are balanced, and the sign of $x_2$ determines the class. Apply PCA to the centered features **without standardizing them**, then keep one component.
 
-| If you want to… | Start with |
-| --- | --- |
-| Build your foundations | [Notation and foundations](AI_Engineering_Mathematics_Master_Handbook.md#1-foundation-map), then [Problem 001 on vector norms](AI_Engineering_200_Solved_Numerical_Problems.md#p001) |
-| Practice calculations | [200-problem workbook](AI_Engineering_200_Solved_Numerical_Problems.md) or its [formula-to-problem index](AI_Engineering_200_Solved_Numerical_Problems.md#formula-to-problem-index) |
-| Prepare for interviews | [200 core questions](AI_Engineering_Mathematics_Master_Handbook.md#2-the-200-core-interview-facts--questions-and-answers), [50 advanced questions](AI_Engineering_Mathematics_Master_Handbook.md#3-fifty-additional-senior-level-interview-gaps--questions-201250), and [15 design scenarios](AI_Engineering_Mathematics_Master_Handbook.md#7-senior-level-ai-engineering-scenarios--model-answers) |
-| Derive a result | [15 whiteboard derivations](AI_Engineering_Mathematics_Master_Handbook.md#5-whiteboard-derivations-and-end-to-end-mathematical-understanding), including OLS, PCA, backpropagation, softmax, and RoPE |
-| Reason about inference | [KV-cache sizing](AI_Engineering_200_Solved_Numerical_Problems.md#p191), [roofline analysis](AI_Engineering_200_Solved_Numerical_Problems.md#p192), and [quantization](AI_Engineering_200_Solved_Numerical_Problems.md#p187) |
+1. Which feature direction does PCA keep?
+2. How much variance does that component explain?
+3. What is the best population classification accuracy using the retained component alone?
 
-The [handbook](AI_Engineering_Mathematics_Master_Handbook.md) includes 40 worked problems alongside its formulas, derivations, and labs. The [workbook](AI_Engineering_200_Solved_Numerical_Problems.md) adds 200 practice problems with intermediate calculations, final answers, and common pitfalls. Both can be read directly on GitHub.
+<details>
+<summary>Show a hint</summary>
+
+The covariance matrix is diagonal. Compare its two eigenvalues, then ask which feature carries information about the label.
+
+</details>
+
+<details>
+<summary>Check the worked solution</summary>
+
+PCA keeps $x_1$, the direction associated with the larger eigenvalue. The retained fraction of variance is $400/(400+0.04)$, or approximately **99.99%**.
+
+The class depends on $x_2$, which is independent of $x_1$. With balanced classes, even the best classifier using the retained component scores **50%** at the population level.
+
+If you use PCA before a supervised model, measure downstream task quality as you vary the number of retained components. Explained variance measures reconstruction, and this example shows how it can miss a feature that predicts the label.
+
+[Read the original workbook problem](AI_Engineering_200_Solved_Numerical_Problems.md#p145) · [Derive the PCA objective](AI_Engineering_Mathematics_Master_Handbook.md#d03--spectral-theorem-intuition-and-pca-objective)
+
+</details>
+
+## Pick up the books
+
+**[Worked-problem workbook](AI_Engineering_200_Solved_Numerical_Problems.md)**
+
+Start here when you want to calculate. It contains 200 exercises with substitutions, intermediate steps, final answers, and common mistakes. Use the [formula-to-problem index](AI_Engineering_200_Solved_Numerical_Problems.md#formula-to-problem-index) to find an exercise for any of the 201 numbered formula entries.
+
+**[Mathematics master handbook](AI_Engineering_Mathematics_Master_Handbook.md)**
+
+Use this when you want the derivation or the assumptions behind a formula. It adds 40 worked problems, 15 derivations, 250 interview questions with answers, and eight NumPy labs. Start with the [foundation map](AI_Engineering_Mathematics_Master_Handbook.md#1-foundation-map) or open the [formula bank](AI_Engineering_Mathematics_Master_Handbook.md#4-separate-formula-only-bank--201-must-remember-entries).
 
 ## Numerical problem index
 
-| Workbook problems | Focus |
+| If you want to practice | Open the workbook |
 | --- | --- |
-| [001–040](AI_Engineering_200_Solved_Numerical_Problems.md#p001) | Vectors, matrices, linear systems, and decompositions |
-| [041–071](AI_Engineering_200_Solved_Numerical_Problems.md#p041) | Derivatives, Taylor expansions, Jacobians, and Hessians |
-| [072–100](AI_Engineering_200_Solved_Numerical_Problems.md#p072) | Optimization, regression, and numerical conditioning |
-| [101–136](AI_Engineering_200_Solved_Numerical_Problems.md#p101) | Probability, statistics, and model evaluation |
-| [137–150](AI_Engineering_200_Solved_Numerical_Problems.md#p137) | PCA, SVD, and dimension reduction |
-| [151–180](AI_Engineering_200_Solved_Numerical_Problems.md#p151) | Neural networks, Transformers, and information theory |
-| [181–200](AI_Engineering_200_Solved_Numerical_Problems.md#p181) | Post-training, precision, and inference systems |
-
-For each problem, write down the shapes, units, and assumptions before reading the solution. [Browse all 201 formula entries](AI_Engineering_Mathematics_Master_Handbook.md#4-separate-formula-only-bank--201-must-remember-entries) · [Find a worked problem by formula number](AI_Engineering_200_Solved_Numerical_Problems.md#formula-to-problem-index)
-
-## Example: attention by hand
-
-Use query $q=(1,0)$, keys $k_1=(1,0)$ and $k_2=(0,1)$, and scalar values $v_1=2$ and $v_2=4$. The dot products are $(1,0)$. Dividing them by $\sqrt{2}$ and applying softmax gives weights of approximately $(0.66976,0.33024)$. The weighted sum is **2.66048**.
-
-```python
-from math import exp, isclose, sqrt
-
-scores = (1 / sqrt(2), 0.0)
-unnormalized = [exp(score - max(scores)) for score in scores]
-weights = [weight / sum(unnormalized) for weight in unnormalized]
-output = sum(weight * value for weight, value in zip(weights, (2, 4)))
-assert isclose(output, 2.6604769, abs_tol=1e-6)
-print(f"{output:.5f}")
-```
-
-Try masking one key or splitting the scores into blocks. [Causal attention exercise](AI_Engineering_200_Solved_Numerical_Problems.md#p170) · [Online softmax exercise](AI_Engineering_200_Solved_Numerical_Problems.md#p189)
+| Vectors, matrices, linear systems, and decompositions | [001–040](AI_Engineering_200_Solved_Numerical_Problems.md#p001) |
+| Derivatives, Taylor expansions, Jacobians, and Hessians | [041–071](AI_Engineering_200_Solved_Numerical_Problems.md#p041) |
+| Optimization, regression, and conditioning | [072–100](AI_Engineering_200_Solved_Numerical_Problems.md#p072) |
+| Probability, statistics, and model evaluation | [101–136](AI_Engineering_200_Solved_Numerical_Problems.md#p101) |
+| PCA, SVD, and dimension reduction | [137–150](AI_Engineering_200_Solved_Numerical_Problems.md#p137) |
+| Neural networks, attention, and information theory | [151–180](AI_Engineering_200_Solved_Numerical_Problems.md#p151) |
+| Post-training, precision, and inference capacity | [181–200](AI_Engineering_200_Solved_Numerical_Problems.md#p181) |
 
 ## Study plans
 
-| Time | How to use it |
-| --- | --- |
-| 2 hours | Review linear algebra, calculus and optimization, then probability, PCA, and formula recall. |
-| 15 days | Work through the seven problem sets in order. Revisit incorrect solutions with new inputs. |
-| 30 days | Start with foundations, implement the NumPy labs, then work through attention, memory, quantization, and interview scenarios. |
-
-```mermaid
-flowchart LR
-    A["Linear algebra, calculus, and probability"] --> B["Optimization, regression, and PCA"]
-    B --> C["Neural networks and attention"]
-    C --> D["Precision, KV caches, and inference"]
-```
-
-[30-day practice schedule](AI_Engineering_Mathematics_Master_Handbook.md#suggested-30-day-practice-schedule) · [Interview readiness checklist](AI_Engineering_Mathematics_Master_Handbook.md#9-revision-checklist--progressively-test-yourself)
+- **One sitting.** Pick a derivation and solve a related problem without looking at the answer. Start with [least squares](AI_Engineering_Mathematics_Master_Handbook.md#d02--projection-onto-an-arbitrary-subspace-and-ols) and [fitting a regression line](AI_Engineering_200_Solved_Numerical_Problems.md#p090).
+- **15 days.** Work through the seven workbook sections in order. Rerun missed problems with different inputs and write down the assumption or algebra step you missed.
+- **30 days.** Use the [handbook schedule](AI_Engineering_Mathematics_Master_Handbook.md#suggested-30-day-practice-schedule) to alternate between proofs, code, and [engineering scenarios](AI_Engineering_Mathematics_Master_Handbook.md#7-senior-level-ai-engineering-scenarios--model-answers).
 
 ## NumPy labs
 
-The handbook runs eight checks covering projections, PCA, finite-difference gradients, stable softmax, blockwise attention, quantization, gradient descent, and streaming variance. Copy the [lab suite](AI_Engineering_Mathematics_Master_Handbook.md#reference-lab-suite-eight-independent-assertions) into `labs.py`, then run it in a Python environment with NumPy.
+Copy the [handbook lab block](AI_Engineering_Mathematics_Master_Handbook.md#reference-lab-suite-eight-independent-assertions) into `labs.py`. It checks eight calculations, including finite-difference gradients, online attention, quantization, and streaming variance. The labs use synthetic inputs and run on a CPU.
 
 ```bash
 python -m pip install numpy
 python labs.py
 ```
 
-The exercises use small synthetic inputs. Hardware sizing and latency calculations are analytical estimates.
-
 ## Contributing
 
-Corrections, new worked problems, and reproducible numerical checks are welcome. Include the problem or formula number, assumptions, and expected result. [Contribution guide](CONTRIBUTING.md) · [Issues](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/issues) · [Discussions](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/discussions)
+Found a wrong answer or a clearer derivation? Include the exercise ID, assumptions, and a small check if you can. [Contribution guide](CONTRIBUTING.md) · [Report a correction](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/issues/new/choose) · [Discuss a solution](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/discussions)
 
-If the workbook helps you, [star it](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery), [fork it](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/fork), or [follow Harshal Dharpure](https://github.com/harshalDharpure) for future projects. For a broader AI engineering interview bank and production study plan, see [Mathematics for AI Engineering](https://github.com/harshalDharpure/mathematics-for-ai-engineering).
+Keep a copy for your study notes by [forking the workbook](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/fork), or [star it](https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery) to find it again. [Follow Harshal Dharpure](https://github.com/harshalDharpure) · [Companion question bank](https://github.com/harshalDharpure/mathematics-for-ai-engineering)
 
 Original educational material is licensed under [CC BY 4.0](LICENSE), and original code examples under [MIT](LICENSE-CODE). [Attribution details](LICENSING.md) · [The Inference AI](https://theinferenceai.tech)
