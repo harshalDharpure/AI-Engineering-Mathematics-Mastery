@@ -1,7 +1,7 @@
 # AI Engineering Mathematics Master Handbook
 ## From first principles to senior-level interview reasoning
 
-**Study edition · Harshal · The Inference AI.tech**
+**Study edition · The Inference AI**
 
 A standalone reference for ML, deep learning, LLM training, post-training, retrieval, numerical computing, and CPU/NPU inference engineering.
 
@@ -17,15 +17,15 @@ A standalone reference for ML, deep learning, LLM training, post-training, retri
 
 ## Contents
 
-1. Foundation map and notation
-2. 200 interview facts as answered questions (original core)
-3. Additional senior-level gaps (Questions 201–250)
-4. Separate formula-only bank (201 entries)
-5. Whiteboard derivations
-6. Fully worked numerical practice
-7. Senior AI engineering scenarios and model answers
-8. Implementation laboratories and verification
-9. Revision and interview readiness checklist
+1. [Foundation map and notation](#1-foundation-map)
+2. [200 core interview questions and answers](#2-the-200-core-interview-facts--questions-and-answers)
+3. [Advanced questions 201-250](#3-fifty-additional-senior-level-interview-gaps--questions-201250)
+4. [Formula bank](#4-separate-formula-only-bank--201-must-remember-entries)
+5. [Whiteboard derivations](#5-whiteboard-derivations-and-end-to-end-mathematical-understanding)
+6. [Fully worked numerical practice](#6-fully-worked-problems-basic-to-production-level)
+7. [Senior AI engineering scenarios and model answers](#7-senior-level-ai-engineering-scenarios--model-answers)
+8. [Implementation labs and verification](#8-implementation-laboratories-and-verification)
+9. [Revision and interview readiness checklist](#9-revision-checklist--progressively-test-yourself)
 
 ---
 

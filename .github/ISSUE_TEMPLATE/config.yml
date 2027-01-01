@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Study questions and alternate solutions
+    url: https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/discussions
+    about: Discuss an exercise or share a different solution.
+  - name: Private security or privacy report
+    url: https://github.com/harshalDharpure/AI-Engineering-Mathematics-Mastery/security/advisories/new
+    about: Report a suspected vulnerability or exposure privately.

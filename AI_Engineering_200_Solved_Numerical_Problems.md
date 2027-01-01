@@ -2,7 +2,7 @@
 
 ## Mathematics practice companion — basic to advanced
 
-**For Harshal · The Inference AI.tech · Interview and production engineering edition**
+**The Inference AI · Interview and production engineering edition**
 
 This standalone practice workbook accompanies [AI Engineering Mathematics Master Handbook](AI_Engineering_Mathematics_Master_Handbook.md). It contains exactly 200 distinct numerical exercises organized by topic, with source formula-entry references, worked substitutions, calculation steps, final answers, and practical interview traps. The cross-index at the end links every one of the 201 numbered formula entries to a relevant exercise. Some formula entries combine several identities; the mapping covers the numbered entries, not every possible variant or proof.
 
@@ -14,13 +14,13 @@ This standalone practice workbook accompanies [AI Engineering Mathematics Master
 
 | Problems | Section | Count |
 |---|---|---:|
-| 1–40 | Vectors, matrices, linear algebra and decompositions | 40 |
-| 41–71 | Single-variable and multivariate calculus | 31 |
-| 72–100 | Optimization, regression and numerical conditioning | 29 |
-| 101–136 | Probability, statistics and model evaluation | 36 |
-| 137–150 | PCA, SVD and dimensionality reduction | 14 |
-| 151–180 | Neural networks, Transformers and information theory | 30 |
-| 181–200 | Post-training, precision and production AI systems | 20 |
+| [001–040](#p001) | Vectors, matrices, linear algebra and decompositions | 40 |
+| [041–071](#p041) | Single-variable and multivariate calculus | 31 |
+| [072–100](#p072) | Optimization, regression and numerical conditioning | 29 |
+| [101–136](#p101) | Probability, statistics and model evaluation | 36 |
+| [137–150](#p137) | PCA, SVD and dimensionality reduction | 14 |
+| [151–180](#p151) | Neural networks, Transformers and information theory | 30 |
+| [181–200](#p181) | Post-training, precision and production AI systems | 20 |
 
 
 
